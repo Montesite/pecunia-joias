@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pecunia Joias</title>
+  <meta name="description" content="Atacado premium de semijoias com curadoria estratégica, elegância contemporânea e alto valor percebido. Fortaleça sua marca com a Pecunia Joias.">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="pt-BR">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pecunia Joias">
+  <meta property="og:description" content="Atacado premium de semijoias com curadoria estratégica, elegância contemporânea e alto valor percebido. Fortaleça sua marca com a Pecunia Joias.">
+  <meta property="og:image" content="/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.pecunia.com.br">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================
+       VARIÁVEIS E RESET
+    ================================================ */
+    :root {
+      --white:        #FFFFFF;
+      --off-white:    #F9F5F3;
+      --cream:        #F2EDE8;
+      --rose:         #B5676E;
+      --rose-light:   #C4838A;
+      --rose-dark:    #9A525A;
+      --rose-pale:    #F7EEEF;
+      --charcoal:     #1A1A1A;
+      --charcoal-mid: #2C2C2C;
+      --gray-warm:    #6B6060;
+      --gray-light:   #DDD5D5;
+      --header-h:     80px;
+      --f-display:    'Cormorant Garamond', Georgia, serif;
+      --f-body:       'Jost', sans-serif;
+      --ease:         cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; font-size: 18px; }
+
+    body {
+      font-family: var(--f-body);
+      background: var(--white);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a   { text-decoration: none; color: inherit; }
+
+    /* Grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* ================================================
+       ANIMAÇÕES DE ENTRADA
+    ================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+    }
+    .reveal.visible      { opacity: 1; transform: translateY(0); }
+    .reveal-d1           { transition-delay: 0.10s; }
+    .reveal-d2           { transition-delay: 0.20s; }
+    .reveal-d3           { transition-delay: 0.30s; }
+    .reveal-d4           { transition-delay: 0.40s; }
+
+    /* ================================================
+       HEADER
+    ================================================ */
+    #header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: var(--header-h);
+      z-index: 900;
+      background: rgba(249, 245, 243, 0);
+      transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease);
+      display: flex;
+      align-items: center;
+    }
+    #header.scrolled {
+      background: rgba(249, 245, 243, 0.97);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(181, 103, 110, 0.1);
+    }
+
+    .header-inner {
+      width: 100%; max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-wrap img {
+      height: 42px;
+      width: auto;
+    }
+    .logo-name {
+      font-family: var(--f-display);
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    nav.main-nav a {
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      opacity: 0.65;
+      position: relative;
+      transition: opacity 0.3s, color 0.3s;
+    }
+    nav.main-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--rose);
+      transition: width 0.35s var(--ease);
+    }
+    nav.main-nav a:hover { opacity: 1; color: var(--rose); }
+    nav.main-nav a:hover::after { width: 100%; }
+
+    .btn-nav-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      background: var(--rose);
+      color: var(--white);
+      font-size: 0.77rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid var(--rose);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .btn-nav-wa:hover { background: var(--rose-dark); border-color: var(--rose-dark); }
+    .btn-nav-wa svg   { width: 13px; height: 13px; }
+
+    /* Mobile toggle */
+    .menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .menu-btn span {
+      display: block;
+      width: 24px; height: 1.5px;
+      background: var(--charcoal);
+      transition: 0.35s var(--ease);
+    }
+    .menu-btn.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .menu-btn.open span:nth-child(2) { opacity: 0; }
+    .menu-btn.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--header-h); left: 0;
+      width: 100%;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-light);
+      padding: 20px 28px 28px;
+      flex-direction: column;
+      gap: 0;
+      z-index: 800;
+      box-shadow: 0 10px 32px rgba(0,0,0,0.06);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      transition: color 0.3s;
+    }
+    .mobile-nav a:last-of-type { border-bottom: none; }
+    .mobile-nav a:hover { color: var(--rose); }
+    .mobile-nav .mob-wa {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      background: var(--rose);
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: none;
+      transition: background 0.3s;
+    }
+    .mobile-nav .mob-wa:hover { background: var(--rose-dark); }
+
+    /* ================================================
+       HERO
+    ================================================ */
+    #hero {
+      min-height: 100vh;
+      padding-top: var(--header-h);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--off-white);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 65% 80% at 78% 45%, rgba(181,103,110,0.13) 0%, transparent 68%),
+        radial-gradient(ellipse 45% 55% at 8%  80%, rgba(181,103,110,0.06) 0%, transparent 60%),
+        linear-gradient(140deg, #F9F5F3 0%, #F4EDE9 55%, #EDE3DC 100%);
+    }
+
+    /* Decorative circles */
+    .hero-deco {
+      position: absolute;
+      top: 50%; right: -120px;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .hero-deco-c1, .hero-deco-c2 {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(181,103,110,0.14);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .hero-deco-c1 { width: 560px; height: 560px; }
+    .hero-deco-c2 { width: 780px; height: 780px; border-color: rgba(181,103,110,0.07); }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 1300px;
+      margin: 0 auto;
+      padding: 80px 44px;
+      display: grid;
+      grid-template-columns: 55% 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 26px;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: block;
+      width: 30px; height: 1px;
+      background: currentColor;
+    }
+
+    h1.hero-h1 {
+      font-family: var(--f-display);
+      font-size: clamp(3.2rem, 7vw, 6.2rem);
+      font-weight: 300;
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+      color: var(--charcoal);
+      margin-bottom: 30px;
+    }
+    h1.hero-h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    h2.hero-h2 {
+      font-family: var(--f-display);
+      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--gray-warm);
+      max-width: 460px;
+      margin-bottom: 36px;
+    }
+
+    .hero-slogan {
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      opacity: 0.45;
+      padding-left: 18px;
+      border-left: 2px solid var(--rose);
+      margin-bottom: 48px;
+      line-height: 1.6;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-rose {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 16px 32px;
+      background: var(--rose);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid var(--rose);
+      transition: background 0.35s, border-color 0.35s, transform 0.35s;
+    }
+    .btn-rose:hover {
+      background: var(--rose-dark);
+      border-color: var(--rose-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 16px 32px;
+      background: transparent;
+      color: var(--charcoal);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid rgba(44,44,44,0.48);
+      transition: background 0.35s, color 0.35s, border-color 0.35s, transform 0.35s;
+    }
+    .btn-ghost:hover {
+      background: var(--charcoal);
+      color: var(--white);
+      border-color: var(--charcoal);
+      transform: translateY(-2px);
+    }
+
+    /* Hero foto de fundo */
+    .hero-photo-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.1;
+      pointer-events: none;
+      z-index: 0;
+      mix-blend-mode: multiply;
+    }
+
+    /* Hero badge / visual */
+    .hero-vis {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .badge-wrap {
+      position: relative;
+      width: 420px;
+      height: 420px;
+    }
+    .badge-core {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 380px; height: 380px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(181,103,110,0.07), rgba(181,103,110,0.18));
+      border: 1px solid rgba(181,103,110,0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 52px;
+      overflow: hidden;
+    }
+    .badge-since {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 12px;
+    }
+    .badge-label {
+      font-family: var(--f-display);
+      font-size: 1.25rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--charcoal);
+      line-height: 1.45;
+    }
+    .badge-sep {
+      width: 36px; height: 1px;
+      background: var(--rose);
+      margin: 16px auto;
+    }
+    .badge-sub {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gray-warm);
+    }
+
+    /* ================================================
+       UTILITÁRIOS GERAIS
+    ================================================ */
+    .container {
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 44px;
+    }
+
+    section { padding: 108px 0; scroll-margin-top: var(--header-h); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px; height: 1px;
+      background: currentColor;
+    }
+
+    h2.sec-title {
+      font-family: var(--f-display);
+      font-size: clamp(1.9rem, 3.5vw, 3.1rem);
+      font-weight: 300;
+      line-height: 1.13;
+      color: var(--charcoal);
+      margin-bottom: 22px;
+    }
+    h2.sec-title em { font-style: italic; color: var(--rose); }
+
+    .sec-text {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.88;
+      color: var(--gray-warm);
+    }
+    .sec-text + .sec-text { margin-top: 20px; }
+
+    /* ================================================
+       SOBRE
+    ================================================ */
+    #sobre { background: var(--white); }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: center;
+    }
+
+    /* Quote card */
+    .quote-card {
+      background: var(--rose-pale);
+      padding: 56px 48px;
+      position: relative;
+    }
+    .quote-card::before {
+      content: '';
+      position: absolute;
+      top: -14px; left: -14px;
+      right: 14px; bottom: 14px;
+      border: 1px solid rgba(181,103,110,0.18);
+      pointer-events: none;
+    }
+    .quote-mark {
+      font-family: var(--f-display);
+      font-size: 5rem;
+      color: var(--rose);
+      opacity: 0.2;
+      line-height: 1;
+      margin-bottom: -20px;
+    }
+    .quote-body {
+      font-family: var(--f-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.72;
+      color: var(--charcoal);
+    }
+    .quote-foot {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .quote-line { width: 30px; height: 1px; background: var(--rose); }
+    .quote-author {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    /* Stats */
+    .stats-row {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .stat {
+      padding: 22px 0;
+      border-right: 1px solid var(--gray-light);
+      padding-right: 22px;
+    }
+    .stat + .stat { padding-left: 22px; }
+    .stat:last-child { border-right: none; padding-right: 0; }
+    .stat-n {
+      font-family: var(--f-display);
+      font-size: 2.6rem;
+      font-weight: 300;
+      color: var(--rose);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+    .stat-l {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-warm);
+    }
+
+    /* ================================================
+       HISTÓRIA
+    ================================================ */
+    #historia {
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+    #historia::before {
+      content: '';
+      position: absolute;
+      top: -220px; right: -180px;
+      width: 640px; height: 640px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(181,103,110,0.11) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #historia::after {
+      content: '';
+      position: absolute;
+      bottom: -120px; left: -120px;
+      width: 440px; height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(181,103,110,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .historia-grid {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 88px;
+      align-items: start;
+    }
+    .historia-left {
+      position: sticky;
+      top: calc(var(--header-h) + 44px);
+    }
+    .historia-left .eyebrow { color: rgba(181,103,110,0.82); }
+    .historia-left .eyebrow::before { background: rgba(181,103,110,0.82); }
+    .historia-left h2.sec-title { color: var(--white); }
+    .hist-year {
+      margin-top: 28px;
+      font-family: var(--f-display);
+      font-size: 6.5rem;
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: rgba(255,255,255,0.05);
+    }
+
+    .historia-txt {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.6);
+    }
+    .historia-txt p + p { margin-top: 18px; }
+
+    .hist-pull {
+      margin: 40px 0;
+      padding: 26px 30px;
+      border-left: 2px solid var(--rose);
+      background: rgba(181,103,110,0.07);
+    }
+    .hist-pull p {
+      font-family: var(--f-display);
+      font-size: 1.42rem;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.62;
+      color: rgba(255,255,255,0.82);
+    }
+
+    /* ================================================
+       MERCADO
+    ================================================ */
+    #mercado { background: var(--off-white); }
+
+    .mercado-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: center;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .mcard {
+      background: var(--white);
+      padding: 30px 26px;
+      border: 1px solid transparent;
+      transition: border-color 0.35s, transform 0.35s, box-shadow 0.35s;
+    }
+    .mcard:hover {
+      border-color: rgba(181,103,110,0.22);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px rgba(181,103,110,0.08);
+    }
+    .mcard:first-child { grid-column: span 3; }
+    .mcard-icon {
+      width: 38px; height: 38px;
+      color: var(--rose);
+      margin-bottom: 18px;
+    }
+    h3.mcard-title {
+      font-family: var(--f-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 9px;
+    }
+    .mcard-txt {
+      font-size: 0.97rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--gray-warm);
+    }
+
+    /* ================================================
+       DIFERENCIAIS
+    ================================================ */
+    #diferenciais { background: var(--white); }
+
+    .dif-hd {
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto 64px;
+    }
+    .dif-hd .eyebrow { justify-content: center; }
+
+    .dif-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: var(--gray-light);
+    }
+    .dif-item {
+      background: var(--white);
+      padding: 52px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.35s;
+    }
+    .dif-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--rose);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .dif-item:hover { background: var(--rose-pale); }
+    .dif-item:hover::after { transform: scaleX(1); }
+    .dif-icon {
+      width: 50px; height: 50px;
+      color: var(--rose);
+      margin: 0 auto 22px;
+    }
+    h3.dif-title {
+      font-family: var(--f-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+    }
+    .dif-txt {
+      font-size: 0.96rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--gray-warm);
+    }
+
+    /* ================================================
+       CONTATO
+    ================================================ */
+    #contato { background: var(--cream); }
+
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: start;
+    }
+
+    .contato-items {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-top: 36px;
+    }
+    .ci {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .ci-icon-box {
+      width: 44px; height: 44px;
+      background: var(--white);
+      border: 1px solid rgba(181,103,110,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ci-icon { width: 19px; height: 19px; color: var(--rose); }
+    .ci-label {
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 3px;
+    }
+    .ci-val {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--charcoal);
+      transition: color 0.3s;
+    }
+    a.ci-val:hover { color: var(--rose); }
+
+    /* Contact card */
+    .contato-card {
+      background: var(--white);
+      padding: 50px 42px;
+      border: 1px solid rgba(181,103,110,0.1);
+    }
+    .cc-title {
+      font-family: var(--f-display);
+      font-size: 1.85rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+    .cc-sub {
+      font-size: 0.96rem;
+      font-weight: 300;
+      color: var(--gray-warm);
+      margin-bottom: 30px;
+    }
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 18px 28px;
+      width: 100%;
+      background: #25D366;
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid #25D366;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+      margin-bottom: 14px;
+    }
+    .btn-wa:hover { background: #128C7E; border-color: #128C7E; transform: translateY(-2px); }
+    .btn-email {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 18px 28px;
+      width: 100%;
+      background: transparent;
+      color: var(--charcoal);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(44,44,44,0.48);
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
+    }
+    .btn-email:hover { background: var(--charcoal); color: var(--white); border-color: var(--charcoal); }
+    .cc-ig {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-warm);
+    }
+    .cc-ig a { color: var(--rose); font-weight: 500; transition: color 0.3s; }
+    .cc-ig a:hover { color: var(--rose-dark); }
+
+    /* ================================================
+       FOOTER
+    ================================================ */
+    footer {
+      background: var(--charcoal);
+      padding: 64px 0 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 30px;
+    }
+
+    .footer-logo img {
+      height: 38px;
+      filter: brightness(0) invert(1);
+      opacity: 0.85;
+      margin-bottom: 14px;
+    }
+    .footer-brand-n {
+      font-family: var(--f-display);
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      opacity: 0.88;
+      margin-bottom: 10px;
+    }
+    .footer-brand-sl {
+      font-family: var(--f-display);
+      font-size: 0.98rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.55;
+    }
+
+    .footer-col-h {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(181,103,110,0.8);
+      margin-bottom: 18px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 9px; }
+    .footer-links a {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.38);
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.82); }
+
+    .footer-cline {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 11px;
+    }
+    .footer-cline svg { width: 14px; height: 14px; color: var(--rose); flex-shrink: 0; margin-top: 3px; }
+    .footer-cline span {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.38);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-copy {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.22);
+    }
+    .footer-socials { display: flex; gap: 12px; }
+    .footer-socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.36);
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+    }
+    .footer-socials a:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+      background: rgba(181,103,110,0.07);
+    }
+    .footer-socials a svg { width: 15px; height: 15px; }
+
+    /* ================================================
+       FOTOS / IMAGENS DAS SEÇÕES
+    ================================================ */
+    .badge-core { overflow: hidden; }
+    .badge-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      opacity: 0.28;
+      mix-blend-mode: multiply;
+    }
+
+    .sobre-accent-photo {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      object-position: center 30%;
+      margin-bottom: 28px;
+    }
+
+    .section-overlay-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.05;
+      pointer-events: none;
+      z-index: 0;
+      display: block;
+    }
+    #historia > .section-overlay-photo { opacity: 0.07; mix-blend-mode: overlay; }
+
+    .vitrine-cta-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .vitrine-cta-section .section-overlay-photo { opacity: 0.18; }
+    .vitrine-cta-section > .container { position: relative; z-index: 1; }
+
+    .mercado-photo {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* ================================================
+       WHATSAPP FLUTUANTE
+    ================================================ */
+    .wa-float {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      box-shadow: 0 4px 18px rgba(37,211,102,0.35);
+      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .wa-float:hover {
+      background: #128C7E;
+      transform: scale(1.06);
+      box-shadow: 0 6px 22px rgba(37,211,102,0.42);
+    }
+    .wa-float svg { width: 28px; height: 28px; color: #fff; }
+
+    /* ================================================
+       RESPONSIVO
+    ================================================ */
+    @media (max-width: 1060px) {
+      nav.main-nav, .btn-nav-wa { display: none; }
+      .menu-btn { display: flex; }
+
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-vis   { display: none; }
+      .hero-deco  { display: none; }
+      .hero-eyebrow { /* keep left aligned */ }
+
+      .sobre-grid,
+      .mercado-grid,
+      .contato-grid,
+      .historia-grid { grid-template-columns: 1fr; gap: 52px; }
+
+      .historia-left { position: relative; top: auto; }
+      .hist-year { font-size: 4rem; }
+
+      .dif-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --header-h: 68px; }
+      .header-inner, .container { padding: 0 22px; }
+      section { padding: 72px 0; }
+      .hero-inner { padding: 56px 22px; }
+
+      .stats-row { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--gray-light); padding: 18px 0; }
+      .stat:last-child { border-bottom: none; }
+      .stat + .stat { padding-left: 0; }
+
+      .cards-grid { grid-template-columns: 1fr; }
+      .mcard:first-child { grid-column: 1 / -1 !important; }
+      .mcard { padding: 24px 20px; }
+
+      .dif-grid { grid-template-columns: 1fr; }
+
+      .contato-card { padding: 36px 28px; }
+
+      /* e-mail longo não estoura o layout */
+      .ci-val { word-break: break-word; }
+
+      .footer-bottom { flex-direction: column; gap: 18px; text-align: center; }
+      .footer-grid { gap: 36px; }
+
+      .wa-float { bottom: 22px; right: 22px; width: 52px; height: 52px; }
+
+      .quote-card { padding: 40px 32px; }
+      .sobre-grid { gap: 40px; }
+      .historia-grid { gap: 36px; }
+
+      /* esconde círculos decorativos que causam overflow horizontal */
+      .hero-deco { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      h1.hero-h1 { font-size: clamp(2.6rem, 12vw, 3.6rem); }
+      h2.hero-h2 { font-size: 1.1rem; }
+      .hero-ctas { flex-direction: column; align-items: flex-start; }
+      .btn-rose, .btn-ghost { width: 100%; justify-content: center; }
+      .dif-item { padding: 40px 24px; }
+    }
+
+    /* ================================================
+       GALERIA
+    ================================================ */
+    #galeria { background: var(--off-white); padding: 96px 0 80px; }
+
+    .galeria-masonry {
+      columns: 4;
+      column-gap: 10px;
+      margin-top: 56px;
+    }
+
+    .galeria-item {
+      display: block;
+      break-inside: avoid;
+      margin-bottom: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .galeria-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .galeria-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(26,26,26,0);
+      transition: background 0.4s var(--ease);
+      pointer-events: none;
+    }
+
+    .galeria-item:hover img { transform: scale(1.05); }
+    .galeria-item:hover::after { background: rgba(26,26,26,0.12); }
+
+    .galeria-cta { text-align: center; margin-top: 48px; }
+
+    @media (max-width: 900px) {
+      .galeria-masonry { columns: 3; }
+    }
+
+    @media (max-width: 580px) {
+      .galeria-masonry { columns: 2; column-gap: 8px; }
+      .galeria-item { margin-bottom: 8px; }
+      #galeria { padding: 64px 0 52px; }
+    }
+
+    /* ================================================
+       LIGHTBOX
+    ================================================ */
+    #lb {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(10,10,10,0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+    }
+    #lb.lb-open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .lb-img-wrap {
+      max-width: 88vw;
+      max-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #lb-img {
+      max-width: 88vw;
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 2px;
+      transition: opacity 0.22s var(--ease);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+    }
+    #lb-img.lb-fade { opacity: 0; }
+
+    .lb-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.75);
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+      transition: color 0.2s, transform 0.2s;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .lb-btn:hover { color: var(--rose-light); }
+
+    .lb-prev, .lb-next {
+      font-size: 3rem;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    .lb-prev:hover { transform: translateX(-3px); }
+    .lb-next:hover { transform: translateX(3px); }
+
+    .lb-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 2rem;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .lb-close:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+    .lb-counter {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--f-body);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.45);
+    }
+
+    @media (max-width: 580px) {
+      .lb-prev, .lb-next { width: 44px; height: 44px; font-size: 2.2rem; }
+      .lb-img-wrap { max-width: 96vw; max-height: 80vh; }
+      #lb-img { max-width: 96vw; max-height: 80vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       BOTÃO FLUTUANTE WHATSAPP
+  ================================================ -->
+  <a href="https://wa.me/5599999999999"
+     class="wa-float"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Falar com a Pecunia Joias pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- ================================================
+       HEADER
+  ================================================ -->
+  <header id="header" role="banner">
+    <div class="header-inner">
+
+      <a href="#hero" class="logo-wrap" aria-label="Pecunia Joias — página inicial">
+        <img src="logo.png" alt="Logo Pecunia Joias">
+      </a>
+
+      <nav class="main-nav" role="navigation" aria-label="Menu principal">
+        <a href="#hero">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#historia">História</a>
+        <a href="#mercado">Mercado</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#contato">Contato</a>
+        <a href="vitrine.html">Vitrine</a>
+      </nav>
+
+      <a href="https://wa.me/5599999999999"
+         class="btn-nav-wa"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Falar no WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        WhatsApp
+      </a>
+
+      <button class="menu-btn"
+              id="menuBtn"
+              aria-label="Abrir menu"
+              aria-expanded="false"
+              aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+
+    <nav class="mobile-nav"
+         id="mobileNav"
+         role="navigation"
+         aria-label="Menu mobile">
+      <a href="#hero">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#historia">História</a>
+      <a href="#mercado">Mercado</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#contato">Contato</a>
+      <a href="vitrine.html">Vitrine</a>
+      <a href="https://wa.me/5599999999999"
+         class="mob-wa"
+         target="_blank"
+         rel="noopener noreferrer">
+        Falar no WhatsApp
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================================================
+         HERO
+    ================================================ -->
+    <section id="hero" aria-label="Apresentação da Pecunia Joias">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <img src="images/1335703825197439.jpeg" class="hero-photo-bg" alt="">
+      <div class="hero-deco" aria-hidden="true">
+        <div class="hero-deco-c1"></div>
+        <div class="hero-deco-c2"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-eyebrow" aria-hidden="true">Atacado premium de semijoias</div>
+
+          <h1 class="hero-h1">
+            Pecunia<br><em>Joias</em>
+          </h1>
+
+          <h2 class="hero-h2">
+            Curadoria que transforma semijoias em desejo, estratégia e resultado real para o varejo.
+          </h2>
+
+          <p class="hero-slogan">
+            Produto protagonista. Desejo, estratégia e valor percebido.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="https://wa.me/5599999999999"
+               class="btn-rose"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Quero ser lojista — falar no WhatsApp">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              Quero ser lojista
+            </a>
+            <a href="#sobre" class="btn-ghost">Conhecer a marca</a>
+          </div>
+        </div>
+
+        <div class="hero-vis" aria-hidden="true">
+          <div class="badge-wrap">
+            <div class="badge-core">
+              <div class="badge-since">Desde 2021</div>
+              <div class="badge-label">Atacado estratégico de semijoias</div>
+              <div class="badge-sep"></div>
+              <div class="badge-sub">Curadoria · Elegância · Resultado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         SOBRE
+    ================================================ -->
+    <section id="sobre" aria-labelledby="sobre-title">
+      <div class="container">
+        <div class="sobre-grid">
+
+          <div class="reveal">
+            <img src="images/1500362650994719.jpeg" class="sobre-accent-photo" alt="Joias Pecunia">
+            <div class="quote-card">
+              <div class="quote-mark" aria-hidden="true">"</div>
+              <p class="quote-body">
+                Acreditamos que produtos com identidade, desejo e alto valor percebido são capazes de fortalecer marcas, aumentar vendas e gerar resultados reais no varejo.
+              </p>
+              <div class="quote-foot">
+                <div class="quote-line"></div>
+                <span class="quote-author">Pecunia Joias</span>
+              </div>
+            </div>
+
+            <div class="stats-row">
+              <div class="stat reveal reveal-d1">
+                <div class="stat-n">2021</div>
+                <div class="stat-l">Fundação</div>
+              </div>
+              <div class="stat reveal reveal-d2">
+                <div class="stat-n">100%</div>
+                <div class="stat-l">Foco em estratégia</div>
+              </div>
+              <div class="stat reveal reveal-d3">
+                <div class="stat-n">↑</div>
+                <div class="stat-l">Evolução constante</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal reveal-d2">
+            <div class="eyebrow">Sobre nós</div>
+            <h2 class="sec-title" id="sobre-title">
+              Mais do que atacado.<br><em>Uma parceria estratégica.</em>
+            </h2>
+            <p class="sec-text">
+              A Pecunia Joias nasceu com o propósito de transformar o atacado de semijoias em uma experiência mais estratégica, sofisticada e inteligente. Acreditamos que produtos com identidade, desejo e alto valor percebido são capazes de fortalecer marcas, aumentar vendas e gerar resultados reais no varejo.
+            </p>
+            <p class="sec-text">
+              Nossa curadoria é construída pensando em giro, margem e posicionamento, sempre unindo elegância contemporânea, qualidade e atendimento próximo. Mais do que acompanhar tendências, buscamos criar coleções que tenham presença, conexão e relevância para lojistas que desejam crescer junto com uma marca forte, humana e em constante evolução.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         HISTÓRIA
+    ================================================ -->
+    <section id="historia" aria-labelledby="historia-title">
+      <img src="images/857492974085464.jpeg" class="section-overlay-photo" alt="">
+      <div class="container">
+        <div class="historia-grid">
+
+          <div class="historia-left reveal">
+            <div class="eyebrow">Nossa trajetória</div>
+            <h2 class="sec-title" id="historia-title">
+              Uma história de <em>propósito e evolução</em>
+            </h2>
+            <div class="hist-year" aria-hidden="true">2021</div>
+          </div>
+
+          <div class="reveal reveal-d2">
+            <div class="historia-txt">
+              <p>
+                A Pecunia Joias nasceu em agosto de 2021, a partir do desejo de construir uma marca de atacado que fosse além da venda de semijoias. Desde o início, o propósito sempre foi oferecer produtos com identidade, valor percebido e potencial real de venda, ajudando lojistas a fortalecerem seus negócios através de uma curadoria estratégica e sofisticada.
+              </p>
+            </div>
+
+            <div class="hist-pull">
+              <p>
+                "Ao longo dos anos, a marca cresceu unindo atendimento próximo, visão comercial e coleções desenvolvidas para acompanhar o movimento do varejo sem perder a essência da elegância contemporânea."
+              </p>
+            </div>
+
+            <div class="historia-txt">
+              <p>
+                Com um olhar atento para comportamento, desejo de consumo e posicionamento de marca, a Pecunia construiu sua identidade através de peças protagonistas, mixes inteligentes e uma comunicação que valoriza tanto o produto quanto a experiência.
+              </p>
+              <p>
+                Hoje, vivendo uma nova fase, a Pecunia Joias segue em constante evolução, consolidando seu espaço no atacado de semijoias premium com foco em estratégia, imagem, relacionamento e crescimento sustentável.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         MERCADO
+    ================================================ -->
+    <section id="mercado" aria-labelledby="mercado-title">
+      <div class="container">
+        <div class="mercado-grid">
+
+          <div class="reveal">
+            <div class="eyebrow">Para quem somos</div>
+            <h2 class="sec-title" id="mercado-title">
+              Feito para lojistas <em>que querem crescer</em>
+            </h2>
+            <p class="sec-text">
+              Atuamos no mercado atacadista de semijoias, oferecendo coleções desenvolvidas para lojistas que buscam unir sofisticação, valor percebido e estratégia de venda. Com foco no varejo contemporâneo, trabalhamos com peças selecionadas para atender um público que valoriza elegância, feminilidade e produtos com forte potencial comercial.
+            </p>
+            <p class="sec-text">
+              Nosso posicionamento está voltado para um atacado mais estratégico e premium, acompanhando o comportamento do mercado atual e as necessidades de marcas e empreendedoras que desejam se destacar através de uma curadoria inteligente e uma identidade forte.
+            </p>
+            <a href="#contato"
+               class="btn-rose"
+               style="display:inline-flex; margin-top: 40px;">
+              Tornar-me parceira
+            </a>
+            <a href="vitrine.html"
+               class="btn-ghost"
+               style="display:inline-flex; margin-top: 14px;">
+              Ver vitrine de produtos
+            </a>
+          </div>
+
+          <div class="cards-grid">
+            <div class="mcard reveal" style="grid-column: span 3; padding: 0; overflow: hidden; border: none;">
+              <img src="https://images.unsplash.com/photo-1650455221359-3aebf920bcc5?w=800&q=80&auto=format&fit=crop" class="mercado-photo" alt="Coleção de semijoias Pecunia Joias">
+            </div>
+            <div class="mcard reveal reveal-d1">
+              <svg class="mcard-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3 class="mcard-title">Lojistas em ascensão</h3>
+              <p class="mcard-txt">Empreendedoras que buscam diferenciar seu negócio com produtos de alto giro e valor percebido no varejo contemporâneo.</p>
+            </div>
+            <div class="mcard reveal reveal-d2">
+              <svg class="mcard-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" stroke-linecap="round"/>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-linecap="round"/>
+              </svg>
+              <h3 class="mcard-title">Marcas com identidade</h3>
+              <p class="mcard-txt">Negócios que precisam de peças com personalidade para construir uma comunicação coerente e sofisticada.</p>
+            </div>
+            <div class="mcard reveal reveal-d3">
+              <svg class="mcard-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3 class="mcard-title">Varejo premium</h3>
+              <p class="mcard-txt">Lojas focadas em experiência de compra que desejam trabalhar com semijoias de curadoria exclusiva e alto valor agregado.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         DIFERENCIAIS
+    ================================================ -->
+    <section id="diferenciais" aria-labelledby="dif-title">
+      <div class="container">
+        <div class="dif-hd reveal">
+          <div class="eyebrow">Nossos diferenciais</div>
+          <h2 class="sec-title" id="dif-title">
+            Por que escolher a <em>Pecunia Joias</em>
+          </h2>
+        </div>
+
+        <div class="dif-grid">
+          <div class="dif-item reveal reveal-d1">
+            <svg class="dif-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="dif-title">Curadoria estratégica</h3>
+            <p class="dif-txt">Peças selecionadas com critério de giro, margem e posicionamento para maximizar seus resultados no varejo.</p>
+          </div>
+
+          <div class="dif-item reveal reveal-d2">
+            <svg class="dif-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="dif-title">Alto valor percebido</h3>
+            <p class="dif-txt">Produtos com identidade forte, design contemporâneo e acabamento premium que sustentam um ticket de venda superior.</p>
+          </div>
+
+          <div class="dif-item reveal reveal-d3">
+            <svg class="dif-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="dif-title">Atendimento próximo</h3>
+            <p class="dif-txt">Relacionamento humano e personalizado, construindo uma parceria real para o crescimento do seu negócio.</p>
+          </div>
+
+          <div class="dif-item reveal reveal-d4">
+            <svg class="dif-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="dif-title">Coleções exclusivas</h3>
+            <p class="dif-txt">Mixes desenvolvidos com inteligência de mercado, unindo tendência, elegância e potencial de venda para o varejo atual.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         GALERIA
+    ================================================ -->
+    <section id="galeria" aria-labelledby="galeria-title">
+      <div class="container">
+
+        <div class="reveal" style="text-align: center;">
+          <div class="eyebrow" style="justify-content: center;">
+            <span style="display:block;width:28px;height:1px;background:currentColor;"></span>
+            Nossa coleção
+          </div>
+          <h2 class="sec-title" id="galeria-title" style="max-width: 520px; margin: 0 auto;">
+            Peças que <em>encantam e vendem</em>
+          </h2>
+        </div>
+
+        <div class="galeria-masonry">
+          <a href="images/3342271525946042.jpeg" class="galeria-item" data-lb>
+            <img src="images/3342271525946042.jpeg" alt="Anéis e brincos prata com zircônias">
+          </a>
+          <a href="images/1578900046920335.jpeg" class="galeria-item" data-lb>
+            <img src="images/1578900046920335.jpeg" alt="Colar riviera dourado com pedras coloridas">
+          </a>
+          <a href="images/1279123897345313.jpeg" class="galeria-item" data-lb>
+            <img src="images/1279123897345313.jpeg" alt="Anéis com design grade em dourado e prata">
+          </a>
+          <a href="images/1014474611040357.jpeg" class="galeria-item" data-lb>
+            <img src="images/1014474611040357.jpeg" alt="Brincos argola dourados com pedra rosa">
+          </a>
+          <a href="images/1955425158435868.jpeg" class="galeria-item" data-lb>
+            <img src="images/1955425158435868.jpeg" alt="Ear cuffs borboleta em prata e dourado">
+          </a>
+          <a href="images/2184826972281870.jpeg" class="galeria-item" data-lb>
+            <img src="images/2184826972281870.jpeg" alt="Pulseiras e braceletes elegantes">
+          </a>
+          <a href="images/2523236888120446.jpeg" class="galeria-item" data-lb>
+            <img src="images/2523236888120446.jpeg" alt="Colar tennis coração prata com zircônias">
+          </a>
+          <a href="images/2166693747448787.jpeg" class="galeria-item" data-lb>
+            <img src="images/2166693747448787.jpeg" alt="Ear cuff borboleta e brinco cereja dourado">
+          </a>
+          <a href="images/878160804678247.jpeg" class="galeria-item" data-lb>
+            <img src="images/878160804678247.jpeg" alt="Colar pingente retangular dourado">
+          </a>
+          <a href="images/1026481743406140.jpeg" class="galeria-item" data-lb>
+            <img src="images/1026481743406140.jpeg" alt="Colar de círculos dourado e pulseiras">
+          </a>
+          <a href="images/2710092046057805.jpeg" class="galeria-item" data-lb>
+            <img src="images/2710092046057805.jpeg" alt="Brincos argola chunky dourado e prata">
+          </a>
+          <a href="images/1695924634941165.jpeg" class="galeria-item" data-lb>
+            <img src="images/1695924634941165.jpeg" alt="Colares com pedras naturais e pingente hamsa">
+          </a>
+          <a href="images/1032340492550206.jpeg" class="galeria-item" data-lb>
+            <img src="images/1032340492550206.jpeg" alt="Ear cuffs borboleta close-up">
+          </a>
+          <a href="images/1414659427152122.jpeg" class="galeria-item" data-lb>
+            <img src="images/1414659427152122.jpeg" alt="Look editorial com brincos e colar">
+          </a>
+        </div>
+
+        <div class="galeria-cta reveal">
+          <a href="vitrine.html" class="btn-rose" style="display:inline-flex;">
+            Ver coleção completa
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================
+         CTA VITRINE
+    ================================================ -->
+    <section aria-label="Acesse a vitrine de produtos" class="vitrine-cta-section" style="background: var(--charcoal); padding: 80px 0;">
+      <img src="images/1556379852724448.jpeg" class="section-overlay-photo" alt="">
+      <div class="container" style="text-align: center;">
+        <div class="reveal">
+          <div class="eyebrow" style="color: rgba(181,103,110,0.82); justify-content: center;">
+            <span style="display:block;width:28px;height:1px;background:currentColor;"></span>
+            Vitrine online
+          </div>
+          <h2 class="sec-title" style="color: var(--white); max-width: 600px; margin: 0 auto 18px;">
+            Explore nossa <em>coleção completa</em>
+          </h2>
+          <p class="sec-text" style="color: rgba(255,255,255,0.5); max-width: 500px; margin: 0 auto 40px;">
+            Navegue por todos os nossos produtos, escolha suas peças favoritas e entre em contato para fazer seu pedido.
+          </p>
+          <a href="vitrine.html" class="btn-rose" style="display:inline-flex;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Acessar vitrine de produtos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         CONTATO
+    ================================================ -->
+    <section id="contato" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="contato-grid">
+
+          <div class="reveal">
+            <div class="eyebrow">Fale conosco</div>
+            <h2 class="sec-title" id="contato-title">
+              Vamos crescer <em>juntos?</em>
+            </h2>
+            <p class="sec-text">
+              Estamos prontas para apresentar nossas coleções e ajudar você a encontrar as peças ideais para o seu negócio.
+            </p>
+
+            <div class="contato-items">
+              <div class="ci">
+                <div class="ci-icon-box">
+                  <svg class="ci-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="ci-label">E-mail</div>
+                  <a href="mailto:pecuniajoias@gmail.com" class="ci-val">pecuniajoias@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="ci">
+                <div class="ci-icon-box">
+                  <svg class="ci-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="ci-label">Endereço</div>
+                  <div class="ci-val">Rua Frei Caneca, 558</div>
+                </div>
+              </div>
+
+              <div class="ci">
+                <div class="ci-icon-box">
+                  <svg class="ci-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="ci-label">Horário</div>
+                  <div class="ci-val">Segunda a sexta, das 09h às 17h</div>
+                </div>
+              </div>
+
+              <div class="ci">
+                <div class="ci-icon-box">
+                  <svg class="ci-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="ci-label">Instagram</div>
+                  <a href="https://instagram.com/pecuniajoias"
+                     class="ci-val"
+                     target="_blank"
+                     rel="noopener noreferrer">@pecuniajoias</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contato-card reveal reveal-d2">
+            <div class="cc-title">Entre em contato</div>
+            <p class="cc-sub">Escolha a melhor forma de nos contatar</p>
+
+            <a href="https://wa.me/5599999999999"
+               class="btn-wa"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Enviar mensagem pelo WhatsApp">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              Falar no WhatsApp
+            </a>
+
+            <a href="mailto:pecuniajoias@gmail.com"
+               class="btn-email"
+               aria-label="Enviar e-mail para a Pecunia Joias">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Enviar e-mail
+            </a>
+
+            <p class="cc-ig">
+              Siga no Instagram:
+              <a href="https://instagram.com/pecuniajoias"
+                 target="_blank"
+                 rel="noopener noreferrer">@pecuniajoias</a>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================
+       FOOTER
+  ================================================ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-logo">
+          <img src="logo.png" alt="Logo Pecunia Joias">
+          <p class="footer-brand-sl">
+            Produto protagonista. Desejo,<br>estratégia e valor percebido.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-h">Navegação</div>
+          <div class="footer-links">
+            <a href="#sobre">Sobre nós</a>
+            <a href="#historia">Nossa história</a>
+            <a href="#mercado">Para quem somos</a>
+            <a href="#diferenciais">Diferenciais</a>
+            <a href="vitrine.html">Vitrine</a>
+            <a href="#contato">Contato</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-h">Contato</div>
+          <div class="footer-cline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>pecuniajoias@gmail.com</span>
+          </div>
+          <div class="footer-cline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Rua Frei Caneca, 558</span>
+          </div>
+          <div class="footer-cline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Seg–Sex, 09h às 17h</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          © 2026 Pecunia Joias &nbsp;·&nbsp; CNPJ 43.280.881/0001-54 &nbsp;·&nbsp; Todos os direitos reservados.
+        </p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/pecuniajoias"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Instagram da Pecunia Joias">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/5599999999999"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="WhatsApp da Pecunia Joias">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Rodapé MonteSite - Atualização Automática -->
+  <div id="montesite-footer-badge"></div>
+  <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+  <script>
+    /* Header scroll */
+    const header = document.getElementById('header');
+
+    /* Hero parallax bg fade */
+    const heroBg   = document.querySelector('.hero-photo-bg');
+    const heroSec  = document.getElementById('hero');
+
+    function updateHeroBg() {
+      const heroBottom = heroSec.getBoundingClientRect().bottom;
+      const fadeRange  = window.innerHeight * 0.4;
+      const progress   = Math.max(0, Math.min(1, heroBottom / fadeRange));
+      heroBg.style.opacity = (progress * 0.1).toFixed(4);
+    }
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 28);
+      updateHeroBg();
+    }, { passive: true });
+
+    updateHeroBg();
+
+    /* Mobile menu */
+    const menuBtn   = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    let open = false;
+
+    menuBtn.addEventListener('click', () => {
+      open = !open;
+      menuBtn.classList.toggle('open', open);
+      mobileNav.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    });
+
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        open = false;
+        menuBtn.classList.remove('open');
+        mobileNav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Abrir menu');
+      });
+    });
+
+    /* Scroll reveal */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      /* Elementos dentro da hero ficam visíveis imediatamente */
+      if (el.closest('#hero')) {
+        el.classList.add('visible');
+      } else {
+        io.observe(el);
+      }
+    });
+
+    /* Lightbox */
+    (function () {
+      const items   = Array.from(document.querySelectorAll('[data-lb]'));
+      const lb      = document.getElementById('lb');
+      const lbImg   = document.getElementById('lb-img');
+      const lbCur   = document.getElementById('lb-cur');
+      const lbTot   = document.getElementById('lb-tot');
+      let cur = 0;
+
+      lbTot.textContent = items.length;
+
+      function open(idx) {
+        cur = idx;
+        lbImg.src = items[cur].href;
+        lbImg.alt = items[cur].querySelector('img').alt;
+        lbCur.textContent = cur + 1;
+        lb.classList.add('lb-open');
+        document.body.style.overflow = 'hidden';
+        lb.focus();
+      }
+
+      function close() {
+        lb.classList.remove('lb-open');
+        document.body.style.overflow = '';
+      }
+
+      function go(dir) {
+        cur = (cur + dir + items.length) % items.length;
+        lbImg.classList.add('lb-fade');
+        setTimeout(() => {
+          lbImg.src = items[cur].href;
+          lbImg.alt = items[cur].querySelector('img').alt;
+          lbCur.textContent = cur + 1;
+          lbImg.classList.remove('lb-fade');
+        }, 200);
+      }
+
+      items.forEach((el, i) => {
+        el.addEventListener('click', e => {
+          e.preventDefault();
+          open(i);
+        });
+      });
+
+      document.getElementById('lb-close').addEventListener('click', close);
+      document.getElementById('lb-prev').addEventListener('click', () => go(-1));
+      document.getElementById('lb-next').addEventListener('click', () => go(1));
+
+      lb.addEventListener('click', e => {
+        if (e.target === lb) close();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (!lb.classList.contains('lb-open')) return;
+        if (e.key === 'Escape')     close();
+        if (e.key === 'ArrowLeft')  go(-1);
+        if (e.key === 'ArrowRight') go(1);
+      });
+    })();
+  </script>
+
+  <!-- Lightbox -->
+  <div id="lb" role="dialog" aria-modal="true" aria-label="Visualizador de imagens" tabindex="-1">
+    <button class="lb-btn lb-close" id="lb-close" aria-label="Fechar">&#x2715;</button>
+    <button class="lb-btn lb-prev"  id="lb-prev"  aria-label="Imagem anterior">&#8249;</button>
+    <div class="lb-img-wrap">
+      <img id="lb-img" src="" alt="">
+    </div>
+    <button class="lb-btn lb-next"  id="lb-next"  aria-label="Próxima imagem">&#8250;</button>
+    <div class="lb-counter"><span id="lb-cur">1</span> / <span id="lb-tot">14</span></div>
+  </div>
+
+</body>
+</html>
