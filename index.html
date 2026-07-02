@@ -573,7 +573,7 @@
     .stats-row {
       margin-top: 52px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
     }
     .stat {
       padding: 22px 0;
@@ -686,7 +686,7 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr;
       gap: 18px;
     }
     .mcard {
@@ -700,7 +700,6 @@
       transform: translateY(-4px);
       box-shadow: 0 14px 36px rgba(181,103,110,0.08);
     }
-    .mcard:first-child { grid-column: span 3; }
     .mcard-icon {
       width: 38px; height: 38px;
       color: var(--rose);
@@ -1042,6 +1041,99 @@
     }
 
     /* ================================================
+       SEÇÃO CURADORIA ASSINADA
+    ================================================ */
+    #curadoria { background: var(--white); }
+
+    .curadoria-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: center;
+    }
+
+    .curadoria-product {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--rose-pale) 0%, var(--cream) 100%);
+      border-radius: 2px;
+      padding: 40px;
+      min-height: 520px;
+    }
+
+    .curadoria-product img {
+      max-height: 480px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 48px rgba(181,103,110,0.18));
+    }
+
+    .assinatura-block {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--gray-light);
+    }
+
+    .assinatura-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 18px;
+    }
+
+    .assinatura-info {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .assinatura-foto {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      flex-shrink: 0;
+      border: 2px solid var(--rose-pale);
+      filter: drop-shadow(0 4px 12px rgba(181,103,110,0.15));
+      background: var(--cream);
+    }
+
+    .assinatura-nome {
+      font-family: var(--f-display);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .assinatura-cargo {
+      font-size: 0.84rem;
+      font-weight: 300;
+      color: var(--gray-warm);
+      line-height: 1.55;
+    }
+
+    /* Galeria: item com fundo para PNG sem fundo */
+    .galeria-item-bg {
+      background: var(--cream);
+    }
+
+    /* Stats responsive: 4 colunas → 2 colunas */
+    @media (max-width: 768px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .stat { border-right: none !important; border-bottom: 1px solid var(--gray-light); padding: 16px 0; }
+      .stat + .stat { padding-left: 0; }
+      .stat:nth-child(3), .stat:last-child { border-bottom: none; }
+      .curadoria-grid { grid-template-columns: 1fr; gap: 48px; }
+      .curadoria-product { min-height: 320px; padding: 28px; }
+      .curadoria-product img { max-height: 300px; }
+    }
+
+    /* ================================================
        WHATSAPP FLUTUANTE
     ================================================ */
     .wa-float {
@@ -1307,6 +1399,7 @@
         <a href="#hero">Início</a>
         <a href="#sobre">Sobre</a>
         <a href="#historia">História</a>
+        <a href="#curadoria">Curadoria</a>
         <a href="#mercado">Mercado</a>
         <a href="#diferenciais">Diferenciais</a>
         <a href="#contato">Contato</a>
@@ -1375,11 +1468,11 @@
           </h1>
 
           <h2 class="hero-h2">
-            Curadoria que transforma semijoias em desejo, estratégia e resultado real para o varejo.
+            Curadoria que transforma semijoias em desejo, diferenciação e resultado real para o varejo.
           </h2>
 
           <p class="hero-slogan">
-            Produto protagonista. Desejo, estratégia e valor percebido.
+            Produto protagonista. Desejo, posicionamento e valor percebido.
           </p>
 
           <div class="hero-ctas">
@@ -1433,15 +1526,19 @@
             <div class="stats-row">
               <div class="stat reveal reveal-d1">
                 <div class="stat-n">2021</div>
-                <div class="stat-l">Fundação</div>
+                <div class="stat-l">Desde o início</div>
               </div>
               <div class="stat reveal reveal-d2">
-                <div class="stat-n">100%</div>
-                <div class="stat-l">Foco em estratégia</div>
+                <div class="stat-n">Milhares</div>
+                <div class="stat-l">de peças enviadas</div>
               </div>
               <div class="stat reveal reveal-d3">
-                <div class="stat-n">↑</div>
-                <div class="stat-l">Evolução constante</div>
+                <div class="stat-n">Centenas</div>
+                <div class="stat-l">de lojistas atendidas</div>
+              </div>
+              <div class="stat reveal reveal-d4">
+                <div class="stat-n">Nacional</div>
+                <div class="stat-l">clientes em diversos estados</div>
               </div>
             </div>
           </div>
@@ -1449,7 +1546,7 @@
           <div class="reveal reveal-d2">
             <div class="eyebrow">Sobre nós</div>
             <h2 class="sec-title" id="sobre-title">
-              Mais do que atacado.<br><em>Uma parceria estratégica.</em>
+              Mais do que atacado.<br><em>Uma parceria de crescimento.</em>
             </h2>
             <p class="sec-text">
               A Pecunia Joias nasceu com o propósito de transformar o atacado de semijoias em uma experiência mais estratégica, sofisticada e inteligente. Acreditamos que produtos com identidade, desejo e alto valor percebido são capazes de fortalecer marcas, aumentar vendas e gerar resultados reais no varejo.
@@ -1482,7 +1579,7 @@
           <div class="reveal reveal-d2">
             <div class="historia-txt">
               <p>
-                A Pecunia Joias nasceu em agosto de 2021, a partir do desejo de construir uma marca de atacado que fosse além da venda de semijoias. Desde o início, o propósito sempre foi oferecer produtos com identidade, valor percebido e potencial real de venda, ajudando lojistas a fortalecerem seus negócios através de uma curadoria estratégica e sofisticada.
+                A Pecunia Joias nasceu em agosto de 2021, a partir do desejo de construir uma marca de atacado que fosse além da venda de semijoias. Desde o início, o propósito sempre foi oferecer produtos com identidade, valor percebido e potencial real de venda, ajudando lojistas a fortalecerem seus negócios através de uma curadoria diferenciada e sofisticada.
               </p>
             </div>
 
@@ -1497,8 +1594,54 @@
                 Com um olhar atento para comportamento, desejo de consumo e posicionamento de marca, a Pecunia construiu sua identidade através de peças protagonistas, mixes inteligentes e uma comunicação que valoriza tanto o produto quanto a experiência.
               </p>
               <p>
-                Hoje, vivendo uma nova fase, a Pecunia Joias segue em constante evolução, consolidando seu espaço no atacado de semijoias premium com foco em estratégia, imagem, relacionamento e crescimento sustentável.
+                Hoje, vivendo uma nova fase, a Pecunia Joias segue em constante evolução, consolidando seu espaço no atacado de semijoias premium com foco em inteligência comercial, imagem, relacionamento e crescimento sustentável.
               </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         CURADORIA ASSINADA
+    ================================================ -->
+    <section id="curadoria" aria-labelledby="curadoria-title">
+      <div class="container">
+        <div class="curadoria-grid">
+
+          <div class="curadoria-product reveal">
+            <img src="images/3449061985263156_sem_fundo.png" alt="Peça de destaque Pecunia Joias – curadoria assinada">
+          </div>
+
+          <div class="reveal reveal-d2">
+            <div class="eyebrow">Nossa essência</div>
+            <h2 class="sec-title" id="curadoria-title">
+              Uma convicção que<br><em>assina cada coleção</em>
+            </h2>
+
+            <p class="sec-text">
+              A Pecunia nasceu da minha convicção de que o atacado pode ir muito além da venda de semijoias.
+            </p>
+            <p class="sec-text">
+              Cada coleção é selecionada com um olhar criterioso para ajudar lojistas a fortalecer suas marcas, aumentar o valor percebido e construir um negócio mais rentável.
+            </p>
+            <p class="sec-text">
+              Mais do que acompanhar tendências, acredito em curadorias que unem desejo, identidade e potencial comercial. Cada peça escolhida carrega esse compromisso: oferecer produtos que façam sentido para quem vende e encantem quem compra.
+            </p>
+            <p class="sec-text">
+              É essa visão que assina cada coleção da Pecunia.
+            </p>
+
+            <div class="assinatura-block">
+              <div class="assinatura-label">Curadoria assinada por</div>
+              <div class="assinatura-info">
+                <img src="images/940495625714818_sem_fundo.png" alt="Kawisa Cerboncini – Fundadora Pecunia Joias" class="assinatura-foto">
+                <div>
+                  <div class="assinatura-nome">Kawisa Cerboncini</div>
+                  <div class="assinatura-cargo">Fundadora da Pecunia e especialista em curadoria para o varejo de semijoias.</div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1519,10 +1662,10 @@
               Feito para lojistas <em>que querem crescer</em>
             </h2>
             <p class="sec-text">
-              Atuamos no mercado atacadista de semijoias, oferecendo coleções desenvolvidas para lojistas que buscam unir sofisticação, valor percebido e estratégia de venda. Com foco no varejo contemporâneo, trabalhamos com peças selecionadas para atender um público que valoriza elegância, feminilidade e produtos com forte potencial comercial.
+              Atuamos no mercado atacadista de semijoias, oferecendo coleções desenvolvidas para lojistas que buscam unir sofisticação, valor percebido e rentabilidade real. Com foco no varejo contemporâneo, trabalhamos com peças selecionadas para atender um público que valoriza elegância, feminilidade e produtos com forte potencial comercial.
             </p>
             <p class="sec-text">
-              Nosso posicionamento está voltado para um atacado mais estratégico e premium, acompanhando o comportamento do mercado atual e as necessidades de marcas e empreendedoras que desejam se destacar através de uma curadoria inteligente e uma identidade forte.
+              Nosso posicionamento está voltado para um atacado mais diferenciado e premium, acompanhando o comportamento do mercado atual e as necessidades de marcas e empreendedoras que desejam se destacar através de uma curadoria inteligente e uma identidade forte.
             </p>
             <a href="#contato"
                class="btn-rose"
@@ -1537,9 +1680,6 @@
           </div>
 
           <div class="cards-grid">
-            <div class="mcard reveal" style="grid-column: span 3; padding: 0; overflow: hidden; border: none;">
-              <img src="https://images.unsplash.com/photo-1650455221359-3aebf920bcc5?w=800&q=80&auto=format&fit=crop" class="mercado-photo" alt="Coleção de semijoias Pecunia Joias">
-            </div>
             <div class="mcard reveal reveal-d1">
               <svg class="mcard-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1675,6 +1815,27 @@
           <a href="images/1414659427152122.jpeg" class="galeria-item" data-lb>
             <img src="images/1414659427152122.jpeg" alt="Look editorial com brincos e colar">
           </a>
+          <div class="galeria-item galeria-item-bg">
+            <img src="images/1013261804888379_sem_fundo.png" alt="Semijoia Pecunia Joias – peça de destaque">
+          </div>
+          <div class="galeria-item galeria-item-bg">
+            <img src="images/1014839497997508_sem_fundo.png" alt="Semijoia Pecunia Joias – peça de destaque">
+          </div>
+          <div class="galeria-item galeria-item-bg">
+            <img src="images/1344540550433247_sem_fundo.png" alt="Semijoia Pecunia Joias – peça de destaque">
+          </div>
+          <div class="galeria-item galeria-item-bg">
+            <img src="images/1658910058741343_sem_fundo.png" alt="Semijoia Pecunia Joias – peça de destaque">
+          </div>
+          <div class="galeria-item galeria-item-bg">
+            <img src="images/1745418599972574_sem_fundo.png" alt="Semijoia Pecunia Joias – peça de destaque">
+          </div>
+          <div class="galeria-item galeria-item-bg">
+            <img src="images/1844995613131133_sem_fundo.png" alt="Semijoia Pecunia Joias – peça de destaque">
+          </div>
+          <div class="galeria-item galeria-item-bg">
+            <img src="images/2292554501494193_sem_fundo.png" alt="Semijoia Pecunia Joias – peça de destaque">
+          </div>
         </div>
 
         <div class="galeria-cta reveal">
@@ -1834,7 +1995,7 @@
         <div class="footer-logo">
           <img src="logo.png" alt="Logo Pecunia Joias">
           <p class="footer-brand-sl">
-            Produto protagonista. Desejo,<br>estratégia e valor percebido.
+            Produto protagonista. Desejo,<br>seleção e valor percebido.
           </p>
         </div>
 

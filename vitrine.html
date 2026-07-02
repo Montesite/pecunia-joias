@@ -48,11 +48,10 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     html, body {
-      overflow: hidden;
-      height: 100vh;
       font-family: var(--f-body);
       background: var(--white);
       color: var(--charcoal);
+      /* overflow: hidden; height: 100vh; removidos para permitir scroll da página */
     }
 
     img { max-width: 100%; display: block; }
@@ -214,12 +213,23 @@
     /* ================================================
        IFRAME
     ================================================ */
-    #vitrine-iframe {
-      position: fixed;
-      top: var(--header-h);
-      left: 0;
+    .vitrine-wrap {
+      margin-top: var(--header-h);
       width: 100%;
-      height: calc(100vh - 80px);
+      /* Oculta apenas o scroll horizontal se a barra nativa do iframe passar */
+      overflow-x: hidden; 
+      /* Altura bem grande para mostrar todos os itens da vitrine (Tamanho total) */
+      height: 8000px;
+      position: relative;
+    }
+
+    #vitrine-iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      /* Faz o iframe um pouco mais largo e empurra a scrollbar pra fora da tela (se houver) */
+      width: calc(100% + 20px);
+      height: 100%;
       border: none;
       display: block;
     }
@@ -235,10 +245,6 @@
     @media (max-width: 768px) {
       :root { --header-h: 68px; }
       .header-inner { padding: 0 22px; }
-
-      #vitrine-iframe {
-        height: calc(100vh - 68px) !important;
-      }
     }
   </style>
 </head>
@@ -308,13 +314,15 @@
   <!-- ================================================
        IFRAME VITRINE
   ================================================ -->
-  <iframe
-    id="vitrine-iframe"
-    src="https://pecuniajoias.egestor.com.br/vitrine/"
-    title="Vitrine de produtos Pecunia Joias"
-    allowfullscreen
-    loading="lazy">
-  </iframe>
+  <div class="vitrine-wrap">
+    <iframe
+      id="vitrine-iframe"
+      src="https://pecuniajoias.egestor.com.br/vitrine/"
+      title="Vitrine de produtos Pecunia Joias"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
 
   <script>
     const menuBtn   = document.getElementById('menuBtn');
