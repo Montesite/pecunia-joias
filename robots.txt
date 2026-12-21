@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.pecunia.com.br/sitemap.xml
+Sitemap: https://pecuniasemijoias.com.br/sitemap.xml
